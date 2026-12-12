@@ -10,24 +10,33 @@
         </title>
 
         <style>
-            html, body {
+     html, body {
   margin: 0;
   padding: 0;
   width: 100%;
-  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
-  overflow: hidden;
+}
+
+.game-container, main, body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 img {
   -webkit-user-drag: none;
 }
 
-.character, #character, img[alt*="Pop"], img[src*="Ta"] {
-  width: min(72vw, 320px);
+.character, #character, #ta-img, img[src*="Ta"] {
+  width: min(78vw, 360px);
+  max-height: 55dvh;
   height: auto;
+  object-fit: contain;
 }
             html, body {
                 height: 100%;

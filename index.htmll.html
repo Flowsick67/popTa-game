@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+
+        <title>
+            pop Ta
+        </title>
+
+        <style>
+            html, body {
+                height: 100%;
+                width: 100%;
+                overflow: hidden;
+                padding:0;
+                margin:0%
+            }
+#full-screen-background-image {
+    pointer-events: none;
+    user-select: none;
+   position: fixed;
+   z-index:-999;
+   width:100vw;
+   height:100vh;
+   object-fit:cover;
+   top:0;
+   left:0;
+
+}
+          
+ #wrapper {
+    position: relative;
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content: flex-start;
+    #pic {
+    margin-top: 50px;
+}
+
+#point {
+    margin-top: 20px;
+}
+
+    padding: 30px 0;
+    box-sizing: border-box;
+    }
+    #point {
+    margin-top: 20px;
+    font-size: 24px;
+    text-align: center;
+    color: #A66B32;
+}
+h1 {
+    font-family: 'Titan One', cursive;
+    text-shadow: 0 0 0.2em #F8DE7E,
+    0 0 0.2em #F8DE7E,
+    0 0 0.2em #F8DE7E;
+    position: static;
+    margin:0%;
+    text-align: center;
+
+}
+* {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    
+ #pic {
+    position: static !important;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    justify-content:center;
+    align-items:center
+    
+ }
+#pic img {
+    width:100%;
+    height: 100%;
+    object-fit:contain;
+    display:block;
+}
+
+    
+}
+
+::selection {
+    background: transparent;
+    color: inherit;
+}
+.floating-cat {
+    position: fixed;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 9999;
+    animation: float 0.8s ease-out forwards;
+}
+
+@keyframes float {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(0) scale(0.5);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(-20px) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateY(-100px) scale(1);
+    }
+}
+.shake {
+    animation: shake 0.25s ease-in-out;
+}
+
+@keyframes shake {
+    0%   { transform: translateX(0) rotate(0deg); }
+    25%  { transform: translateX(-2px) rotate(-2deg); }
+    50%  { transform: translateX(2px) rotate(2deg); }
+    75%  { transform: translateX(-2px) rotate(-1deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+}
+#pic img.shake {
+    animation: characterShake 0.25s ease-in-out;
+}
+
+@keyframes characterShake {
+    0%   { transform: translateX(0) rotate(0deg); }
+    25%  { transform: translateX(-3px) rotate(-2deg); }
+    50%  { transform: translateX(3px) rotate(2deg); }
+    75%  { transform: translateX(-2px) rotate(-1deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+}
+#point {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    font-size: 24px;
+    color: #A66B32;
+    z-index: 10;
+}
+#floating-area {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 38%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+.float-img {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    animation: floatAround 3s ease-in-out infinite;
+    opacity: 0.9;
+}
+@keyframes floatAround {
+    0%, 100% {
+        transform: translateY(0px) rotate(-8deg);
+    }
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+    }
+}
+music-button {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+    border: 2px solid #d9bd83;
+
+    background: #f6dfaa;
+    color: #80633b;
+
+    font-size: 28px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 4px 10px #0002;
+    z-index: 100;
+
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    transform: translateY(-50%) scale(1.1);
+    background: #ffeac0;
+}
+
+.music-button.playing {
+    background: #e8c982;
+    animation: musicPulse 1.5s infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow: 0 4px 10px #0002;
+    }
+    50% {
+        box-shadow: 0 0 15px #e8c982;
+    }
+}
+#musicBtn {
+    position: absolute !important;
+    left: 20px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 60px !important;
+    height: 60px !important;
+
+    border-radius: 50% !important;
+    border: 2px solid #d9bd83 !important;
+
+    background: #f6dfaa !important;
+    color: #80633b !important;
+
+    font-size: 28px !important;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 4px 10px #0002;
+    z-index: 1000;
+}
+
+#musicBtn:hover {
+    background: #ffeac0 !important;
+    transform: translateY(-50%) scale(1.1);
+}
+
+#musicBtn.playing {
+    background: #e8c982 !important;
+    animation: musicPulse 1.5s infinite;
+}
+
+@keyframes musicPulse {
+    50% {
+        box-shadow: 0 0 15px #e8c982;
+    }
+}
+
+        </style>
+
+    </head>
+
+    <body onclick="pop(event)">
+
+        <img alt="full screen background image" src="back graw ta.jfif" id="full-screen-background-image">
+        
+        
+     <DIV id="wrapper">
+
+            <h1>pop Ta</h1>
+            <button id="musicBtn" class="music-button" type="button">♪</button>
+
+            <div id="pic">
+                <img src="Ta close .png" alt="Pop Cat">
+            </div>
+            <h2 id="point">0</h2>
+            <div id="floating-area"></div>
+            
+        </DIV>
+        <audio id="bgMusic" loop preload="auto">
+            <audio id="popSound" src="pop.mp3.mp3" preload="auto"></audio>
+    <source src="Ta song.mp3" type="audio/mpeg">
+</audio>
+
+<script src="app.js"></script>
+     
+    </body>
+
+</html>

@@ -37,6 +37,7 @@ function pop(event) {
     point= point + 1;
     changePic();
     document.getElementById("point").innerHTML = point;
+    checkGoodBoyMilestone(point);
     if (popAudioCtx && popBuffer) {
   if (popAudioCtx.state === "suspended") popAudioCtx.resume().catch(() => {});
   const src = popAudioCtx.createBufferSource();
@@ -135,3 +136,28 @@ musicBtn.addEventListener("click", async (event) => {
         musicBusy = false;
     }
 });
+const GOOD_BOY_MILESTONES = [100, 1000, 10000];
+const shownGoodBoy = new Set();
+let goodBoyTimer = null;
+
+function showGoodBoyPopup() {
+  const popup = document.getElementById("goodBoyPopup");
+  if (!popup) return;
+  clearTimeout(goodBoyTimer);
+  popup.classList.remove("show");
+  void popup.offsetWidth;
+  popup.classList.add("show");
+  goodBoyTimer = setTimeout(() => {
+    popup.classList.remove("show");
+  }, 1500);
+}
+
+function checkGoodBoyMilestone(currentPoint) {
+  for (const milestone of GOOD_BOY_MILESTONES) {
+    if (currentPoint >= milestone && !shownGoodBoy.has(milestone)) {
+      shownGoodBoy.add(milestone);
+      showGoodBoyPopup();
+      break;
+    }
+  }
+}

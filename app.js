@@ -16,15 +16,42 @@ function showFloat(event) {
 var point = 0;
 var pic = 0;
 
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let popAudioCtx = null;
+let popBuffer = null;
+
+async function loadPopBuffer() {
+  if (!AudioCtx || popBuffer) return;
+  try {
+    popAudioCtx = popAudioCtx || new AudioCtx();
+    const res = await fetch("pop.mp3.mp3");
+    const arr = await res.arrayBuffer();
+    popBuffer = await popAudioCtx.decodeAudioData(arr);
+  } catch (_) {}
+}
+loadPopBuffer();
+
 function pop(event) {
     showFloat(event);
     shakeCharacter();
     point= point + 1;
     changePic();
     document.getElementById("point").innerHTML = point;
-    const sound = document.getElementById("popSound");
-    sound.currentTime = 0;
-    sound.play();
+    if (popAudioCtx && popBuffer) {
+  if (popAudioCtx.state === "suspended") popAudioCtx.resume().catch(() => {});
+  const src = popAudioCtx.createBufferSource();
+  src.buffer = popBuffer;
+  src.connect(popAudioCtx.destination);
+  src.start(0);
+} else {
+  loadPopBuffer();
+  const sound = document.getElementById("popSound");
+  if (sound) {
+    const sfx = sound.cloneNode(true);
+    sfx.currentTime = 0;
+    sfx.play().catch(() => {});
+  }
+}
 
 }
 

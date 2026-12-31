@@ -149,7 +149,7 @@ function showGoodBoyPopup() {
   popup.classList.add("show");
   goodBoyTimer = setTimeout(() => {
     popup.classList.remove("show");
-  }, 1500);
+  }, 2500);
 }
 
 function checkGoodBoyMilestone(currentPoint) {

@@ -23,13 +23,12 @@ let popBuffer = null;
 async function loadPopBuffer() {
   if (!AudioCtx || popBuffer) return;
   try {
-    popAudioCtx = popAudioCtx || new AudioCtx();
     const res = await fetch("pop.mp3.mp3");
     const arr = await res.arrayBuffer();
-    popBuffer = await popAudioCtx.decodeAudioData(arr);
+    const tempCtx = popAudioCtx || new AudioCtx();
+    popBuffer = await tempCtx.decodeAudioData(arr);
   } catch (_) {}
 }
-loadPopBuffer();
 
 function pop(event) {
     showFloat(event);
@@ -38,8 +37,11 @@ function pop(event) {
     changePic();
     document.getElementById("point").innerHTML = point;
     checkGoodBoyMilestone(point);
-    if (popAudioCtx && popBuffer) {
-  if (popAudioCtx.state === "suspended") popAudioCtx.resume().catch(() => {});
+  if (AudioCtx && popBuffer) {
+  popAudioCtx = popAudioCtx || new AudioCtx();
+  if (popAudioCtx.state === "suspended") {
+    popAudioCtx.resume().catch(() => {});
+  }
   const src = popAudioCtx.createBufferSource();
   src.buffer = popBuffer;
   src.connect(popAudioCtx.destination);
@@ -48,12 +50,10 @@ function pop(event) {
   loadPopBuffer();
   const sound = document.getElementById("popSound");
   if (sound) {
-    const sfx = sound.cloneNode(true);
-    sfx.currentTime = 0;
-    sfx.play().catch(() => {});
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
   }
 }
-
 }
 
 function changePic() {
